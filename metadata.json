@@ -1,0 +1,6 @@
+{
+  "name": "Cart-to-Kitchen AI",
+  "description": "Intelligent grocery inventory management, multi-agent AI recipe recommendations, meal planning, and food waste prevention platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

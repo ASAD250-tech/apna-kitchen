@@ -1,0 +1,355 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated household profile and meal planning preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "dietaryPreferences": {
+          "type": "array",
+          "description": "Bounded list of up to 12 dietary tags"
+        },
+        "householdSize": {
+          "type": "number"
+        },
+        "weeklyBudget": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "dietaryPreferences", "householdSize", "weeklyBudget", "createdAt", "updatedAt"]
+    },
+    "GroceryItem": {
+      "title": "GroceryItem",
+      "description": "A user-owned grocery inventory item with quantity, category, expiry date, and price.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Produce", "Dairy", "Proteins", "Pantry", "Grains", "Frozen", "Spices", "Beverages", "Other"]
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "expiryDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "purchasePrice": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "low", "consumed", "expired"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "category", "quantity", "unit", "expiryDate", "purchasePrice", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "RecipeRecord": {
+      "title": "RecipeRecord",
+      "description": "An AI-generated or saved recipe tailored to a user's pantry inventory.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "prepTimeMinutes": {
+          "type": "number"
+        },
+        "cookTimeMinutes": {
+          "type": "number"
+        },
+        "servings": {
+          "type": "number"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard"]
+        },
+        "matchPercentage": {
+          "type": "number"
+        },
+        "estimatedCost": {
+          "type": "number"
+        },
+        "isEstimate": {
+          "type": "boolean"
+        },
+        "recommendationReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "expiringIngredientsUsed": {
+          "type": "array"
+        },
+        "availableIngredients": {
+          "type": "array"
+        },
+        "missingIngredients": {
+          "type": "array"
+        },
+        "instructions": {
+          "type": "array"
+        },
+        "nutritionNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "source": {
+          "type": "string",
+          "enum": ["gemini-adk", "gemini-direct", "demo-fallback"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "description", "imageKey", "prepTimeMinutes", "cookTimeMinutes", "servings", "difficulty", "matchPercentage", "estimatedCost", "isEstimate", "recommendationReason", "expiringIngredientsUsed", "availableIngredients", "missingIngredients", "instructions", "nutritionNote", "source", "createdAt", "updatedAt"]
+    },
+    "MealPlan": {
+      "title": "MealPlan",
+      "description": "Daily or weekly meal schedule with ingredient availability and estimated cost.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "planType": {
+          "type": "string",
+          "enum": ["daily", "weekly"]
+        },
+        "startDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "days": {
+          "type": "array"
+        },
+        "totalEstimatedCost": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["gemini-adk", "gemini-direct", "demo-fallback"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "planType", "startDate", "days", "totalEstimatedCost", "source", "createdAt", "updatedAt"]
+    },
+    "ShoppingListItem": {
+      "title": "ShoppingListItem",
+      "description": "Smart shopping list entry tied to recipes or manual pantry replenishment.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Produce", "Dairy", "Proteins", "Pantry", "Grains", "Frozen", "Spices", "Beverages", "Other"]
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "estimatedPrice": {
+          "type": "number"
+        },
+        "purchased": {
+          "type": "boolean"
+        },
+        "fromRecipeTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "category", "quantity", "unit", "estimatedPrice", "purchased", "fromRecipeTitle", "createdAt", "updatedAt"]
+    },
+    "FoodConsumptionRecord": {
+      "title": "FoodConsumptionRecord",
+      "description": "Verified record of consumed, rescued-before-expiry, or wasted grocery items.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["consumed", "rescued_before_expiry", "wasted"]
+        },
+        "estimatedValue": {
+          "type": "number"
+        },
+        "recipeTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "itemName", "category", "quantity", "unit", "outcome", "estimatedValue", "recipeTitle", "recordedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and household settings."
+    },
+    "/users/{uid}/groceries/{itemId}": {
+      "schema": { "$ref": "#/entities/GroceryItem" },
+      "description": "User's smart grocery inventory items."
+    },
+    "/users/{uid}/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/RecipeRecord" },
+      "description": "User's generated AI recipe history."
+    },
+    "/users/{uid}/savedRecipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/RecipeRecord" },
+      "description": "User's bookmarked favorite recipes."
+    },
+    "/users/{uid}/mealPlans/{planId}": {
+      "schema": { "$ref": "#/entities/MealPlan" },
+      "description": "User's daily and weekly AI meal plans."
+    },
+    "/users/{uid}/shoppingLists/{listId}": {
+      "schema": { "$ref": "#/entities/ShoppingListItem" },
+      "description": "User's smart shopping list items."
+    },
+    "/users/{uid}/foodConsumption/{recordId}": {
+      "schema": { "$ref": "#/entities/FoodConsumptionRecord" },
+      "description": "User's consumption and food waste prevention audit trail."
+    }
+  }
+}
